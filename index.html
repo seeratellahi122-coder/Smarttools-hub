@@ -1,0 +1,57 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartTools Hub - Free Online Tools</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
+header{background:#172554;color:white;padding:25px 8%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+header h2{margin:0;color:#60a5fa}
+nav a{color:white;text-decoration:none;margin:10px}
+.hero{text-align:center;padding:65px 15px}
+.hero h1{font-size:38px}
+.hero p{color:#64748b}
+.search{padding:14px;width:90%;max-width:500px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+.tools{max-width:1100px;margin:20px auto;padding:15px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.tool{background:white;padding:25px;border-radius:14px;box-shadow:0 3px 15px #0000000c;text-align:center}
+.tool h3{color:#1d4ed8}
+.tool a{display:inline-block;background:#2563eb;color:white;padding:10px 18px;border-radius:8px;text-decoration:none}
+footer{text-align:center;background:#172554;color:white;padding:25px;margin-top:50px}
+</style>
+</head>
+<body>
+<header>
+<h2>SmartTools Hub</h2>
+<nav><a href="#">Home</a><a href="#tools">Tools</a><a href="#about">About</a></nav>
+</header>
+<section class="hero">
+<h1>All Your Online Tools in One Place</h1>
+<p>Free online tools to make your daily work easier.</p>
+<input class="search" id="search" placeholder="Search your tools..." oninput="filterTools()">
+</section>
+<section class="tools" id="tools">
+<div class="tool"><h3>🖼️ Image Resizer</h3><p>Resize your images easily.</p><a href="#" onclick="alert('Coming Soon!')">Use Tool</a></div>
+<div class="tool"><h3>📄 PDF Merger</h3><p>Combine PDF files.</p><a href="#" onclick="alert('Coming Soon!')">Use Tool</a></div>
+<div class="tool"><h3>🔳 QR Generator</h3><p>Create QR codes for links.</p><a href="#" onclick="alert('Coming Soon!')">Use Tool</a></div>
+<div class="tool"><h3>✍️ Word Counter</h3><p>Count words and characters.</p><a href="#" onclick="alert('Coming Soon!')">Use Tool</a></div>
+<div class="tool"><h3>📝 Text to Speech</h3><p>Convert text into voice.</p><a href="#" onclick="alert('Coming Soon!')">Use Tool</a></div>
+<div class="tool"><h3>🤖 AI Text Generator</h3><p>AI writing assistant.</p><a href="#" onclick="alert('Coming Soon!')">Use Tool</a></div>
+</section>
+<footer id="about">
+<h3>SmartTools Hub</h3>
+<p>Free tools for everyone.</p>
+<p>© 2026 SmartTools Hub</p>
+</footer>
+<script>
+function filterTools(){
+let q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.tool').forEach(t=>{
+t.style.display=t.innerText.toLowerCase().includes(q)?'block':'none';
+});
+}
+</script>
+</body>
+</html>

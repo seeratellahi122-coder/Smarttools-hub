@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Text Generator - SmartTools Hub</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #222;
+    text-align: center;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 20px;
+}
+
+.container {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+textarea, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0 18px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+label {
+    display: block;
+    text-align: left;
+    font-weight: bold;
+}
+
+button {
+    padding: 12px 20px;
+    margin: 7px 4px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover { background: #1d4ed8; }
+
+#result {
+    background: #f8fafc;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    padding: 15px;
+    min-height: 100px;
+    text-align: left;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.home {
+    display: block;
+    margin: 25px;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+#message { color: #555; }
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>AI Text Generator</h1>
+    <p>Generate text ideas for free</p>
+</header>
+
+<div class="container">
+
+    <h2>Create Your Text</h2>
+
+    <label>Enter Your Topic</label>
+    <textarea id="topic" placeholder="Example: Write about technology, education or business..."></textarea>
+
+    <label>Select Text Type</label>
+    <select id="type">
+        <option value="paragraph">Paragraph</option>
+        <option value="essay">Essay</option>
+        <option value="story">Story</option>
+        <option value="email">Email</option>
+        <option value="social">Social Media Post</option>
+        <option value="description">Description</option>
+    </select>
+
+    <button onclick="generateText()">Generate Text</button>
+    <button onclick="copyText()">Copy Text</button>
+    <button onclick="clearText()">Clear</button>
+
+    <h3>Generated Text</h3>
+    <div id="result">Your generated text will appear here.</div>
+
+    <p id="message"></p>
+
+    <a class="home" href="index.html">← Back to Home</a>
+
+</div>
+
+<script>
+function generateText() {
+    const topic = document.getElementById("topic").value.trim();
+    const type = document.getElementById("type").value;
+    const result = document.getElementById("result");
+    const message = document.getElementById("message");
+
+    if (!topic) {
+        message.textContent = "Please enter a topic first.";
+        return;
+    }
+
+    const templates = {
+        paragraph:
+`${topic} is an important and interesting topic in today's world. It plays a valuable role in our daily lives and helps people learn, grow and improve. Understanding ${topic} can create new opportunities and make a positive difference in society. With the right knowledge, planning and effort, we can achieve better results and build a brighter future.`,
+
+        essay:
+`Introduction:\n${topic} is a meaningful subject that deserves attention and understanding.\n\nImportance:\n${topic} can have a positive impact on people's lives. Learning about it helps us develop knowledge, improve our skills and understand new opportunities.\n\nBenefits:\nThere are many benefits of ${topic}. It encourages learning, creativity and personal development. It can also help people make better decisions.\n\nConclusion:\nIn conclusion, ${topic} is a valuable topic. We should continue learning about it and use our knowledge in a positive way.`,
+
+        story:
+`Once upon a time, there was a person who wanted to learn more about ${topic}. At first, the journey seemed difficult, but they decided not to give up. Every day, they learned something new and improved their skills. After many challenges and experiences, they achieved their goal. This journey taught an important lesson: patience, hard work and determination can lead to success.`,
+
+        email:
+`Subject: Regarding ${topic}\n\nDear Sir/Madam,\n\nI hope you are doing well. I am writing to share some information regarding ${topic}. I would appreciate your guidance and support on this matter.\n\nThank you for your time and consideration.\n\nBest regards`,
+
+        social:
+`✨ Let's talk about ${topic}!\n\nEvery day brings a new opportunity to learn, grow and improve. Stay focused, keep working hard and never stop believing in your goals.\n\nWhat are your thoughts about ${topic}?\n\n#${topic.replace(/[^a-zA-Z0-9]/g, "")} #Motivation #Learning`,
+
+        description:
+`${topic} is a valuable subject with many interesting features and possibilities. It offers opportunities to learn, explore and improve. Whether you are a beginner or experienced, understanding ${topic} can help you gain useful knowledge and achieve your goals.`
+    };
+
+    result.textContent = templates[type];
+    message.textContent = "Your text is ready!";
+}
+
+function copyText() {
+    const result = document.getElementById("result").textContent;
+
+    if (result === "Your generated text will appear here.") {
+        document.getElementById("message").textContent =
+            "Please generate text first.";
+        return;
+    }
+
+    navigator.clipboard.writeText(result).then(() => {
+        document.getElementById("message").textContent =
+            "Text copied successfully!";
+    }).catch(() => {
+        document.getElementById("message").textContent =
+            "Copy failed. Please select and copy the text manually.";
+    });
+}
+
+function clearText() {
+    document.getElementById("topic").value = "";
+    document.getElementById("result").textContent =
+        "Your generated text will appear here.";
+    document.getElementById("message").textContent = "";
+}
+</script>
+
+</body>
+</html>

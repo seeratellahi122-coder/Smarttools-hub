@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF Merger - SmartTools Hub</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f7fb;
+    color: #172033;
+}
+
+header {
+    background: #172554;
+    color: white;
+    padding: 22px;
+    text-align: center;
+}
+
+.container {
+    max-width: 700px;
+    margin: 50px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px #0001;
+    text-align: center;
+}
+
+input {
+    margin: 20px 0;
+    width: 100%;
+    padding: 15px;
+    border: 1px dashed #2563eb;
+    border-radius: 8px;
+    background: #eff6ff;
+}
+
+button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 5px;
+    font-size: 15px;
+}
+
+button:hover {
+    background: #1d4ed8;
+}
+
+#status {
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.home {
+    display: block;
+    margin-top: 25px;
+    color: #2563eb;
+    text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>SmartTools Hub</h1>
+    <p>Free Online PDF Merger</p>
+</header>
+
+<div class="container">
+
+    <h2>📄 PDF Merger</h2>
+
+    <p>Select two or more PDF files to combine them.</p>
+
+    <input type="file" id="pdfFiles" accept=".pdf,application/pdf" multiple>
+
+    <p id="fileCount">No files selected</p>
+
+    <button onclick="mergePDFs()">Merge PDF</button>
+
+    <button onclick="clearFiles()">Clear Files</button>
+
+    <div id="status"></div>
+
+    <a class="home" href="index.html">← Back to Home</a>
+
+</div>
+
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+<script>
+
+const pdfFiles = document.getElementById("pdfFiles");
+
+pdfFiles.addEventListener("change", function() {
+    document.getElementById("fileCount").textContent =
+        pdfFiles.files.length + " file(s) selected";
+});
+
+async function mergePDFs() {
+
+    const files = pdfFiles.files;
+    const status = document.getElementById("status");
+
+    if (files.length < 2) {
+        status.textContent = "Please select at least 2 PDF files.";
+        return;
+    }
+
+    try {
+
+        if (typeof PDFLib === "undefined") {
+            throw new Error("PDF library could not load. Check your internet connection.");
+        }
+
+        status.textContent = "Merging PDFs... Please wait.";
+
+        const mergedPdf = await PDFLib.PDFDocument.create();
+
+        for (const file of files) {
+
+            if (file.type !== "application/pdf" &&
+                !file.name.toLowerCase().endsWith(".pdf")) {
+                throw new Error("Please select only PDF files.");
+            }
+
+            const bytes = await file.arrayBuffer();
+
+            const pdf = await PDFLib.PDFDocument.load(bytes);
+
+            const pages = await mergedPdf.copyPages(
+                pdf,
+                pdf.getPageIndices()
+            );
+
+            pages.forEach(page => mergedPdf.addPage(page));
+        }
+
+        const mergedBytes = await mergedPdf.save();
+
+        const blob = new Blob([mergedBytes], {
+            type: "application/pdf"
+        });
+
+        const url = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.download = "merged-document.pdf";
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        status.textContent = "PDF merged successfully! Download started.";
+
+    } catch (error) {
+
+        status.textContent = "Error: " + error.message;
+
+    }
+}
+
+function clearFiles() {
+
+    pdfFiles.value = "";
+
+    document.getElementById("fileCount").textContent =
+        "No files selected";
+
+    document.getElementById("status").textContent = "";
+
+}
+
+</script>
+
+</body>
+</html>

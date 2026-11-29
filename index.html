@@ -104,11 +104,45 @@ nav a:hover {
 }
 
 footer {
-  text-align: center;
   background: #172554;
   color: white;
-  padding: 25px;
+  padding: 40px 8% 20px;
   margin-top: 50px;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+footer h3 {
+  color: #60a5fa;
+}
+
+footer p {
+  color: #cbd5e1;
+  line-height: 1.7;
+}
+
+.footer-links a {
+  display: block;
+  color: #cbd5e1;
+  text-decoration: none;
+  margin: 12px 0;
+}
+
+.footer-links a:hover {
+  color: #60a5fa;
+}
+
+.footer-bottom {
+  text-align: center;
+  border-top: 1px solid #334155;
+  margin-top: 30px;
+  padding-top: 20px;
 }
 
 @media (max-width: 600px) {
@@ -189,9 +223,36 @@ footer {
 </section>
 
 <footer id="about">
-  <h3>SmartTools Hub</h3>
-  <p>Free tools for everyone.</p>
-  <p>© 2026 SmartTools Hub</p>
+
+  <div class="footer-container">
+
+    <div>
+      <h3>SmartTools Hub</h3>
+      <p>Free online tools for everyone. Make your daily work easier with our simple and useful tools.</p>
+    </div>
+
+    <div class="footer-links">
+      <h3>Quick Links</h3>
+      <a href="index.html">Home</a>
+      <a href="#tools">Our Tools</a>
+      <a href="about.html">About Us</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div class="footer-links">
+      <h3>Our Tools</h3>
+      <a href="image-resizer.html">Image Resizer</a>
+      <a href="pdf-merger.html">PDF Merger</a>
+      <a href="qr-generator.html">QR Generator</a>
+      <a href="word-counter.html">Word Counter</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 SmartTools Hub. All Rights Reserved.</p>
+  </div>
+
 </footer>
 
 <script>

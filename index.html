@@ -4,7 +4,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>SmartTools Hub - Free Online Tools</title>
 
 <style>
@@ -98,8 +97,6 @@ nav a:hover {
   padding: 10px 18px;
   border-radius: 8px;
   text-decoration: none;
-  border: none;
-  cursor: pointer;
 }
 
 .tool a:hover {
@@ -131,7 +128,6 @@ footer {
 
 <header>
   <h2>SmartTools Hub</h2>
-
   <nav>
     <a href="index.html">Home</a>
     <a href="#tools">Tools</a>
@@ -140,9 +136,7 @@ footer {
 </header>
 
 <section class="hero">
-
   <h1>All Your Online Tools in One Place</h1>
-
   <p>Free online tools to make your daily work easier.</p>
 
   <input
@@ -152,7 +146,6 @@ footer {
     placeholder="Search your tools..."
     oninput="filterTools()"
   >
-
 </section>
 
 <section class="tools" id="tools">
@@ -161,16 +154,19 @@ footer {
     <h3>🖼️ Image Resizer</h3>
     <p>Resize your images easily.</p>
     <a href="image-resizer.html">Use Tool</a>
+  </div>
 
   <div class="tool">
     <h3>📄 PDF Merger</h3>
     <p>Combine PDF files.</p>
     <a href="pdf-merger.html">Use Tool</a>
+  </div>
 
   <div class="tool">
     <h3>🔳 QR Generator</h3>
     <p>Create QR codes for links.</p>
     <a href="qr-generator.html">Use Tool</a>
+  </div>
 
   <div class="tool">
     <h3>✍️ Word Counter</h3>
@@ -179,44 +175,34 @@ footer {
   </div>
 
   <div class="tool">
-    <h3>📝 Text to Speech</h3>
+    <h3>🗣️ Text to Speech</h3>
     <p>Convert text into voice.</p>
-    <a href="#" onclick="alert('Coming Soon!'); return false;">Use Tool</a>
+    <a href="text-to-speech.html">Use Tool</a>
   </div>
 
   <div class="tool">
     <h3>🤖 AI Text Generator</h3>
     <p>AI writing assistant.</p>
-  <a href="ai-text-generator.html">Use Tool</a>
+    <a href="ai-text-generator.html">Use Tool</a>
+  </div>
 
 </section>
 
 <footer id="about">
-
   <h3>SmartTools Hub</h3>
-
   <p>Free tools for everyone.</p>
-
   <p>© 2026 SmartTools Hub</p>
-
 </footer>
 
 <script>
-
 function filterTools() {
-
   let q = document.getElementById("search").value.toLowerCase();
 
   document.querySelectorAll(".tool").forEach(function(tool) {
-
     let toolName = tool.innerText.toLowerCase();
-
     tool.hidden = !toolName.includes(q);
-
   });
-
 }
-
 </script>
 
 </body>

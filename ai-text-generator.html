@@ -124,8 +124,8 @@ button:hover { background: #1d4ed8; }
 
 </div>
 
-<script>
 
+<script>
 async function generateText() {
     const topic = document.getElementById("topic").value.trim();
     const type = document.getElementById("type").value;
@@ -169,46 +169,19 @@ async function generateText() {
     }
 }
 
-
-    const templates = {
-        paragraph:
-`${topic} is an important and interesting topic in today's world. It plays a valuable role in our daily lives and helps people learn, grow and improve. Understanding ${topic} can create new opportunities and make a positive difference in society. With the right knowledge, planning and effort, we can achieve better results and build a brighter future.`,
-
-        essay:
-`Introduction:\n${topic} is a meaningful subject that deserves attention and understanding.\n\nImportance:\n${topic} can have a positive impact on people's lives. Learning about it helps us develop knowledge, improve our skills and understand new opportunities.\n\nBenefits:\nThere are many benefits of ${topic}. It encourages learning, creativity and personal development. It can also help people make better decisions.\n\nConclusion:\nIn conclusion, ${topic} is a valuable topic. We should continue learning about it and use our knowledge in a positive way.`,
-
-        story:
-`Once upon a time, there was a person who wanted to learn more about ${topic}. At first, the journey seemed difficult, but they decided not to give up. Every day, they learned something new and improved their skills. After many challenges and experiences, they achieved their goal. This journey taught an important lesson: patience, hard work and determination can lead to success.`,
-
-        email:
-`Subject: Regarding ${topic}\n\nDear Sir/Madam,\n\nI hope you are doing well. I am writing to share some information regarding ${topic}. I would appreciate your guidance and support on this matter.\n\nThank you for your time and consideration.\n\nBest regards`,
-
-        social:
-`✨ Let's talk about ${topic}!\n\nEvery day brings a new opportunity to learn, grow and improve. Stay focused, keep working hard and never stop believing in your goals.\n\nWhat are your thoughts about ${topic}?\n\n#${topic.replace(/[^a-zA-Z0-9]/g, "")} #Motivation #Learning`,
-
-        description:
-`${topic} is a valuable subject with many interesting features and possibilities. It offers opportunities to learn, explore and improve. Whether you are a beginner or experienced, understanding ${topic} can help you gain useful knowledge and achieve your goals.`
-    };
-
-    result.textContent = templates[type];
-    message.textContent = "Your text is ready!";
-}
-
 function copyText() {
     const result = document.getElementById("result").textContent;
+    const message = document.getElementById("message");
 
     if (result === "Your generated text will appear here.") {
-        document.getElementById("message").textContent =
-            "Please generate text first.";
+        message.textContent = "Please generate text first.";
         return;
     }
 
     navigator.clipboard.writeText(result).then(() => {
-        document.getElementById("message").textContent =
-            "Text copied successfully!";
+        message.textContent = "Text copied successfully!";
     }).catch(() => {
-        document.getElementById("message").textContent =
-            "Copy failed. Please select and copy the text manually.";
+        message.textContent = "Copy failed. Please copy manually.";
     });
 }
 

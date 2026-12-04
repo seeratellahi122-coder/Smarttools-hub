@@ -125,7 +125,8 @@ button:hover { background: #1d4ed8; }
 </div>
 
 <script>
-function generateText() {
+
+async function generateText() {
     const topic = document.getElementById("topic").value.trim();
     const type = document.getElementById("type").value;
     const result = document.getElementById("result");
@@ -135,6 +136,39 @@ function generateText() {
         message.textContent = "Please enter a topic first.";
         return;
     }
+
+    result.textContent = "";
+    message.textContent = "AI is generating your text... Please wait.";
+
+    try {
+        const response = await fetch(
+            "https://smarttools-ai.seeratellahi122.workers.dev/",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    topic: `Write a detailed and original ${type} about: ${topic}`
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.error || "AI generation failed.");
+        }
+
+        result.textContent = data.result;
+        message.textContent = "AI text generated successfully!";
+
+    } catch (error) {
+        result.textContent = "Sorry, text could not be generated.";
+        message.textContent = error.message;
+    }
+}
+
 
     const templates = {
         paragraph:

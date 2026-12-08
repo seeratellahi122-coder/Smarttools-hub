@@ -4,7 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PDF Merger - SmartTools Hub</title>
+
+<title>Free PDF Merger Online - SmartTools Hub</title>
+
+<meta name="description" content="Merge multiple PDF files into one document online for free with SmartTools Hub. Select your PDF files, combine them and download the merged PDF.">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://seeratellahi122-coder.github.io/Smarttools-hub/pdf-merger.html">
 
 <style>
 * {
@@ -16,6 +23,7 @@ body {
     font-family: Arial, sans-serif;
     background: #f4f7fb;
     color: #172033;
+    line-height: 1.7;
 }
 
 header {
@@ -25,9 +33,13 @@ header {
     text-align: center;
 }
 
+header h1 {
+    margin: 0;
+}
+
 .container {
     max-width: 700px;
-    margin: 50px auto;
+    margin: 35px auto;
     padding: 30px;
     background: white;
     border-radius: 12px;
@@ -59,9 +71,15 @@ button:hover {
     background: #1d4ed8;
 }
 
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
+
 #status {
     margin: 20px 0;
     overflow-wrap: anywhere;
+    font-weight: bold;
 }
 
 .home {
@@ -70,35 +88,162 @@ button:hover {
     color: #2563eb;
     text-decoration: none;
 }
+
+.content {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 25px;
+}
+
+.content h2 {
+    color: #172554;
+}
+
+.content h3 {
+    color: #1d4ed8;
+}
+
+.content-box {
+    background: white;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+}
+
+footer a {
+    color: #bfdbfe;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .container, .content {
+        margin: 20px 12px;
+        padding: 18px;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>SmartTools Hub</h1>
-    <p>Free Online PDF Merger</p>
+    <h1>Free Online PDF Merger</h1>
+    <p>Combine multiple PDF documents with SmartTools Hub</p>
 </header>
+
+<main>
 
 <div class="container">
 
-    <h2>📄 PDF Merger</h2>
+    <h2>📄 Merge Your PDF Files</h2>
 
-    <p>Select two or more PDF files to combine them.</p>
+    <p>Select two or more PDF files to combine them into one document.</p>
 
-    <input type="file" id="pdfFiles" accept=".pdf,application/pdf" multiple>
+    <label for="pdfFiles">Choose PDF Files</label>
 
-    <p id="fileCount">No files selected</p>
+    <input type="file" id="pdfFiles"
+    accept=".pdf,application/pdf" multiple>
 
-    <button onclick="mergePDFs()">Merge PDF</button>
+    <p id="fileCount" aria-live="polite">No files selected</p>
+
+    <button id="mergeButton" onclick="mergePDFs()">Merge PDF</button>
 
     <button onclick="clearFiles()">Clear Files</button>
 
-    <div id="status"></div>
+    <div id="status" aria-live="polite"></div>
 
     <a class="home" href="index.html">← Back to Home</a>
 
 </div>
+
+<section class="content">
+
+    <h2>About the Free PDF Merger</h2>
+
+    <div class="content-box">
+        <p>
+        The SmartTools Hub PDF Merger is an online tool that
+        combines multiple PDF documents into a single PDF file.
+        It can help you organize documents, notes, reports
+        and other PDF files.
+        </p>
+
+        <p>
+        Select the PDF files from your device and merge them
+        into one document. The files are processed in the browser
+        using the PDF library loaded by this page.
+        </p>
+    </div>
+
+    <h2>How to Merge PDF Files</h2>
+
+    <div class="content-box">
+        <h3>Step 1: Select PDF Files</h3>
+        <p>Click the file selection area and choose at least two PDF files.</p>
+
+        <h3>Step 2: Check Selected Files</h3>
+        <p>Check the selected file count before starting the process.</p>
+
+        <h3>Step 3: Merge Documents</h3>
+        <p>Click the Merge PDF button and wait for the process to finish.</p>
+
+        <h3>Step 4: Download Your PDF</h3>
+        <p>Your combined document will be downloaded as merged-document.pdf.</p>
+    </div>
+
+    <h2>Frequently Asked Questions</h2>
+
+    <div class="content-box">
+        <h3>Is the PDF Merger free?</h3>
+        <p>Yes, you can use this PDF merger tool for free.</p>
+
+        <h3>How many PDF files can I merge?</h3>
+        <p>
+        You need at least two PDF files. The number and size of
+        files your browser can process depend on your device's
+        available memory.
+        </p>
+
+        <h3>Can I merge PDF files on my phone?</h3>
+        <p>
+        Yes, you can open this page in a supported mobile browser.
+        Processing may depend on your device.
+        </p>
+
+        <h3>What happens to the original PDF files?</h3>
+        <p>
+        This tool creates a new merged document and does not
+        intentionally modify your original files.
+        </p>
+
+        <h3>Why did my PDF fail to merge?</h3>
+        <p>
+        A file may be damaged, password-protected or unsupported.
+        Check your files and try again.
+        </p>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 SmartTools Hub. All Rights Reserved.</p>
+    <p>
+        <a href="index.html">Home</a> |
+        <a href="contact.html">Contact Us</a> |
+        <a href="privacy-policy.html">Privacy Policy</a>
+    </p>
+</footer>
 
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 
@@ -107,36 +252,48 @@ button:hover {
 const pdfFiles = document.getElementById("pdfFiles");
 
 pdfFiles.addEventListener("change", function() {
+
     document.getElementById("fileCount").textContent =
         pdfFiles.files.length + " file(s) selected";
+
+    document.getElementById("status").textContent = "";
+
 });
 
 async function mergePDFs() {
 
     const files = pdfFiles.files;
     const status = document.getElementById("status");
+    const mergeButton = document.getElementById("mergeButton");
 
     if (files.length < 2) {
         status.textContent = "Please select at least 2 PDF files.";
         return;
     }
 
-    try {
+    if (typeof PDFLib === "undefined") {
+        status.textContent =
+            "PDF library could not load. Check your internet connection.";
+        return;
+    }
 
-        if (typeof PDFLib === "undefined") {
-            throw new Error("PDF library could not load. Check your internet connection.");
+    for (const file of files) {
+
+        if (!file.name.toLowerCase().endsWith(".pdf")) {
+            status.textContent = "Please select only PDF files.";
+            return;
         }
 
+    }
+
+    try {
+
+        mergeButton.disabled = true;
         status.textContent = "Merging PDFs... Please wait.";
 
         const mergedPdf = await PDFLib.PDFDocument.create();
 
         for (const file of files) {
-
-            if (file.type !== "application/pdf" &&
-                !file.name.toLowerCase().endsWith(".pdf")) {
-                throw new Error("Please select only PDF files.");
-            }
 
             const bytes = await file.arrayBuffer();
 
@@ -148,6 +305,7 @@ async function mergePDFs() {
             );
 
             pages.forEach(page => mergedPdf.addPage(page));
+
         }
 
         const mergedBytes = await mergedPdf.save();
@@ -169,13 +327,20 @@ async function mergePDFs() {
 
         setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-        status.textContent = "PDF merged successfully! Download started.";
+        status.textContent =
+            "PDF merged successfully! Download started.";
 
     } catch (error) {
 
-        status.textContent = "Error: " + error.message;
+        status.textContent =
+            "Error: Could not merge the selected PDFs. Check whether the files are valid and not password-protected.";
+
+    } finally {
+
+        mergeButton.disabled = false;
 
     }
+
 }
 
 function clearFiles() {

@@ -4,52 +4,84 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI Text Generator - SmartTools Hub</title>
+
+<title>Free AI Text Generator Online - SmartTools Hub</title>
+<meta name="description" content="Generate original paragraphs, essays, stories, emails and social media posts with our free AI Text Generator. Create text online in seconds.">
+<meta name="keywords" content="free AI text generator, AI paragraph generator, essay generator, story generator, email generator, social media text generator">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://seeratellahi122-coder.github.io/Smarttools-hub/ai-text-generator.html">
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #f4f7fb;
     color: #222;
-    text-align: center;
+    line-height: 1.6;
 }
 
 header {
     background: #172554;
     color: white;
-    padding: 20px;
+    padding: 25px 15px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0;
 }
 
 .container {
-    max-width: 650px;
-    margin: 40px auto;
-    padding: 25px;
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+.tool-box, .info-box {
     background: white;
+    padding: 25px;
+    margin-bottom: 22px;
     border-radius: 12px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+}
+
+.tool-box {
+    text-align: center;
 }
 
 textarea, select {
     width: 100%;
     padding: 12px;
-    margin: 10px 0 18px;
+    margin: 8px 0 18px;
     border: 1px solid #ccc;
     border-radius: 7px;
-    font-size: 15px;
+    font-size: 16px;
+    font-family: Arial, sans-serif;
 }
 
 textarea {
-    height: 120px;
+    min-height: 130px;
     resize: vertical;
+}
+
+textarea:focus, select:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
 }
 
 label {
     display: block;
     text-align: left;
     font-weight: bold;
+    margin-top: 12px;
 }
 
 button {
@@ -63,45 +95,95 @@ button {
     font-size: 15px;
 }
 
-button:hover { background: #1d4ed8; }
+button:hover {
+    background: #1d4ed8;
+}
+
+button:disabled {
+    background: #94a3b8;
+    cursor: not-allowed;
+}
 
 #result {
     background: #f8fafc;
     border: 1px solid #ddd;
     border-radius: 7px;
-    padding: 15px;
-    min-height: 100px;
+    padding: 18px;
+    min-height: 130px;
     text-align: left;
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
 
+#message {
+    color: #333;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
 .home {
-    display: block;
-    margin: 25px;
+    display: inline-block;
+    margin-top: 20px;
     color: #2563eb;
     text-decoration: none;
 }
 
-#message { color: #555; }
+.home:hover {
+    text-decoration: underline;
+}
+
+.info-box h2 {
+    color: #172554;
+    margin-top: 0;
+}
+
+.info-box h3 {
+    color: #1e40af;
+}
+
+footer {
+    background: #172554;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin: 15px auto;
+        padding: 12px;
+    }
+
+    .tool-box, .info-box {
+        padding: 18px;
+    }
+
+    button {
+        width: 100%;
+        margin: 6px 0;
+    }
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <h1>AI Text Generator</h1>
-    <p>Generate text ideas for free</p>
+    <h1>Free AI Text Generator</h1>
+    <p>Create paragraphs, essays, stories and more with AI</p>
 </header>
 
-<div class="container">
+<main class="container">
 
+<section class="tool-box">
     <h2>Create Your Text</h2>
+    <p>Enter your topic, choose a text type and let AI generate original content.</p>
 
-    <label>Enter Your Topic</label>
-    <textarea id="topic" placeholder="Example: Write about technology, education or business..."></textarea>
+    <label for="topic">Enter Your Topic</label>
+    <textarea id="topic" maxlength="2000" placeholder="Example: Write about technology, education or business..."></textarea>
 
-    <label>Select Text Type</label>
+    <label for="type">Select Text Type</label>
     <select id="type">
         <option value="paragraph">Paragraph</option>
         <option value="essay">Essay</option>
@@ -111,32 +193,93 @@ button:hover { background: #1d4ed8; }
         <option value="description">Description</option>
     </select>
 
-    <button onclick="generateText()">Generate Text</button>
+    <button id="generateBtn" onclick="generateText()">Generate Text</button>
     <button onclick="copyText()">Copy Text</button>
     <button onclick="clearText()">Clear</button>
 
     <h3>Generated Text</h3>
-    <div id="result">Your generated text will appear here.</div>
+    <div id="result" role="region" aria-live="polite">Your generated text will appear here.</div>
 
-    <p id="message"></p>
+    <p id="message" role="status" aria-live="polite"></p>
 
     <a class="home" href="index.html">← Back to Home</a>
+</section>
 
-</div>
+<section class="info-box">
+    <h2>About AI Text Generator</h2>
+    <p>
+        SmartTools Hub offers a free AI Text Generator that helps
+        users create written content on different topics. Enter a
+        topic and choose the type of text you want to generate.
+    </p>
+    <p>
+        You can generate paragraphs, essays, stories, emails,
+        social media posts and descriptions. The tool uses AI to
+        create content based on your topic.
+    </p>
+</section>
 
+<section class="info-box">
+    <h2>How to Use AI Text Generator</h2>
+    <ol>
+        <li>Enter your topic in the text box.</li>
+        <li>Select the type of content you want.</li>
+        <li>Click the Generate Text button.</li>
+        <li>Wait while AI creates your content.</li>
+        <li>Click Copy Text to copy the generated result.</li>
+        <li>Use Clear to start again with a new topic.</li>
+    </ol>
+</section>
+
+<section class="info-box">
+    <h2>Frequently Asked Questions</h2>
+
+    <h3>1. Is this AI Text Generator free?</h3>
+    <p>Yes, you can use this tool for free on SmartTools Hub.</p>
+
+    <h3>2. What types of text can I generate?</h3>
+    <p>You can generate paragraphs, essays, stories, emails, social media posts and descriptions.</p>
+
+    <h3>3. Does this tool use real AI?</h3>
+    <p>Yes, this tool uses an AI service to generate text based on your topic.</p>
+
+    <h3>4. Can I copy the generated text?</h3>
+    <p>Yes, click the Copy Text button to copy your generated content.</p>
+
+    <h3>5. Can I generate text on any topic?</h3>
+    <p>You can enter different topics and generate content according to your needs. Results may vary.</p>
+
+    <h3>6. Should I check AI-generated content?</h3>
+    <p>Yes, always review and edit generated content before using or publishing it.</p>
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 SmartTools Hub. All Rights Reserved.</p>
+</footer>
 
 <script>
+const topicInput = document.getElementById("topic");
+const typeSelect = document.getElementById("type");
+const result = document.getElementById("result");
+const message = document.getElementById("message");
+const generateBtn = document.getElementById("generateBtn");
+
+const placeholderText = "Your generated text will appear here.";
+
 async function generateText() {
-    const topic = document.getElementById("topic").value.trim();
-    const type = document.getElementById("type").value;
-    const result = document.getElementById("result");
-    const message = document.getElementById("message");
+    const topic = topicInput.value.trim();
+    const type = typeSelect.value;
 
     if (!topic) {
         message.textContent = "Please enter a topic first.";
+        topicInput.focus();
         return;
     }
 
+    generateBtn.disabled = true;
+    generateBtn.textContent = "Generating...";
     result.textContent = "";
     message.textContent = "AI is generating your text... Please wait.";
 
@@ -157,7 +300,11 @@ async function generateText() {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || "AI generation failed.");
+            throw new Error(data.error || "AI generation failed. Please try again.");
+        }
+
+        if (!data.result || typeof data.result !== "string") {
+            throw new Error("AI returned an empty result. Please try again.");
         }
 
         result.textContent = data.result;
@@ -165,31 +312,37 @@ async function generateText() {
 
     } catch (error) {
         result.textContent = "Sorry, text could not be generated.";
-        message.textContent = error.message;
+        message.textContent = error.message || "Something went wrong. Please try again.";
+
+    } finally {
+        generateBtn.disabled = false;
+        generateBtn.textContent = "Generate Text";
     }
 }
 
-function copyText() {
-    const result = document.getElementById("result").textContent;
-    const message = document.getElementById("message");
+async function copyText() {
+    const text = result.textContent.trim();
 
-    if (result === "Your generated text will appear here.") {
+    if (!text || text === placeholderText ||
+        text === "Sorry, text could not be generated.") {
         message.textContent = "Please generate text first.";
         return;
     }
 
-    navigator.clipboard.writeText(result).then(() => {
+    try {
+        await navigator.clipboard.writeText(text);
         message.textContent = "Text copied successfully!";
-    }).catch(() => {
-        message.textContent = "Copy failed. Please copy manually.";
-    });
+    } catch (error) {
+        message.textContent = "Copy failed. Please copy the text manually.";
+    }
 }
 
 function clearText() {
-    document.getElementById("topic").value = "";
-    document.getElementById("result").textContent =
-        "Your generated text will appear here.";
-    document.getElementById("message").textContent = "";
+    topicInput.value = "";
+    result.textContent = placeholderText;
+    message.textContent = "";
+    typeSelect.value = "paragraph";
+    topicInput.focus();
 }
 </script>
 
